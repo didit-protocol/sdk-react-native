@@ -242,12 +242,8 @@ public class DiditSdkBridge: NSObject, @unchecked Sendable {
 
         func toConfiguration() -> DiditSdk.Configuration? {
             guard !isEmpty else { return nil }
-            var language: SupportedLanguage?
-            if let code = languageCode {
-                language = SupportedLanguage.allCases.first { $0.code == code }
-            }
             return DiditSdk.Configuration(
-                languageLocale: language,
+                languageLocale: Self.supportedLanguage(languageCode),
                 fontFamily: fontFamily,
                 loggingEnabled: loggingEnabled,
                 showCloseButton: showCloseButton,
@@ -259,6 +255,18 @@ public class DiditSdkBridge: NSObject, @unchecked Sendable {
                 showLivenessCameraSwitchButton: showLivenessCameraSwitchButton,
                 showLanguageSelector: showLanguageSelector
             )
+        }
+
+        private static func supportedLanguage(_ code: String?) -> SupportedLanguage? {
+            guard var normalized = code?.replacingOccurrences(of: "_", with: "-").lowercased() else {
+                return nil
+            }
+            switch normalized {
+            case "iw": normalized = "he"
+            case "sr-me": normalized = SupportedLanguage.montenegrin.code
+            default: break
+            }
+            return SupportedLanguage.allCases.first { $0.code.lowercased() == normalized }
         }
 
         private static func parseCameraLens(_ value: String?) -> CameraLens? {
