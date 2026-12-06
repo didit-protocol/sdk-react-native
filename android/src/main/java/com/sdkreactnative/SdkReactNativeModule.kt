@@ -26,7 +26,6 @@ import me.didit.sdk.SessionData
 import me.didit.sdk.VerificationError
 import me.didit.sdk.VerificationResult
 import me.didit.sdk.VerificationStatus
-import me.didit.sdk.core.localization.SupportedLanguage
 import me.didit.sdk.transactions.DiditTransactionException
 import me.didit.sdk.transactions.DiditTransactionOptions
 import org.json.JSONException
@@ -242,13 +241,7 @@ class SdkReactNativeModule(reactContext: ReactApplicationContext) :
     private fun parseConfiguration(map: ReadableMap?): Configuration? {
         if (map == null || !map.keySetIterator().hasNextKey()) return null
 
-        var language: SupportedLanguage? = null
-        if (map.hasKey("languageCode")) {
-            val code = map.getString("languageCode")
-            if (code != null) {
-                language = SupportedLanguage.fromCode(code)
-            }
-        }
+        val language = if (map.hasKey("languageCode")) resolveLanguageCode(map.getString("languageCode")) else null
 
         return Configuration(
             languageLocale = language,
