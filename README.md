@@ -581,6 +581,8 @@ await startVerification(token, { languageCode: 'fr' });
 | Italian | `it` | Vietnamese | `vi` |
 | Japanese | `ja` | Mongolian | `mn` |
 
+Codes are matched the same way on iOS and Android: case is ignored and `_` reads as `-` (so `pt_BR`, `PT-br` and `pt-BR` all select Portuguese (Brazil)). `iw` also selects Hebrew, and `sr-ME` also selects Montenegrin. Any other code, including a region not listed above such as `en-US`, is ignored and the device locale is used.
+
 ## Advanced Session Parameters
 
 For advanced session parameters such as `contact_details`, `expected_details`, `metadata`, and `callback`, use the **Backend Session** method. Your backend calls [POST /v3/session/](https://docs.didit.me) with full parameters, then passes the `session_token` to the SDK:

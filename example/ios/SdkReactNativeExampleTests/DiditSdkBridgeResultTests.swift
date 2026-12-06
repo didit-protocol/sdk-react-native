@@ -110,3 +110,45 @@ final class DiditSdkBridgeResultTests: XCTestCase {
 private final class Resolved: @unchecked Sendable {
     var dictionary: NSDictionary = [:]
 }
+
+/// Runs `languageCode` through the bridge's real config path. The Android
+/// bridge calls the native `SupportedLanguage.fromCode`, so iOS must pick the
+/// same language for every spelling Android accepts and none for the rest.
+final class DiditSdkBridgeLanguageCodeTests: XCTestCase {
+
+    func testCanonicalCodesKeepTheirLanguage() {
+        for language in SupportedLanguage.allCases {
+            XCTAssertEqual(resolve(language.code), language, language.code)
+        }
+    }
+
+    func testAndroidSpellingsResolveToTheSameLanguage() {
+        let expected: [(String, SupportedLanguage)] = [
+            ("pt_BR", .portugueseBrazil),
+            ("pt-br", .portugueseBrazil),
+            ("EN", .english),
+            ("zh-cn", .chineseSimplified),
+            ("ZH_TW", .chineseTraditional),
+            ("iw", .hebrew),
+            ("IW", .hebrew),
+            ("sr-ME", .montenegrin),
+            ("sr_me", .montenegrin),
+            ("CNR", .montenegrin),
+        ]
+
+        for (code, language) in expected {
+            XCTAssertEqual(resolve(code), language, code)
+        }
+    }
+
+    func testCodesAndroidRejectsGiveNoLanguage() {
+        for code in ["en-US", "zh-Hans", "", "xx"] {
+            XCTAssertNil(resolve(code), code)
+        }
+        XCTAssertNil(DiditSdkBridge.ParsedConfig(["loggingEnabled": true]).toConfiguration()?.languageLocale)
+    }
+
+    private func resolve(_ code: String) -> SupportedLanguage? {
+        DiditSdkBridge.ParsedConfig(["languageCode": code]).toConfiguration()?.languageLocale
+    }
+}
