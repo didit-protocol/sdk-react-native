@@ -1,6 +1,6 @@
 ## Unreleased
 
-- iOS: `languageCode` is matched the same way as on Android. Case is ignored, `_` reads as `-`, `iw` selects Hebrew and `sr-ME` selects Montenegrin, so `pt_BR`, `EN`, `zh-cn` or `iw` no longer fall back to the device language on iOS only. Codes that already worked are unchanged, and codes Android rejects (such as `en-US`) still give no language (#101, #102, thanks @nishantpratihast).
+- iOS: `languageCode` is matched the same way as on Android. Case is ignored, `_` reads as `-`, `iw` selects Hebrew and `sr-ME` selects Montenegrin, so `pt_BR`, `EN`, `zh-cn` or `iw` no longer fall back to the device language on iOS only. Codes that already worked are unchanged, and codes Android rejects (such as `en-US`) still give no language (#101, #102, thanks @Nishant-96).
 
 ## 4.16.2
 
