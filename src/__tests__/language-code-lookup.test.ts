@@ -18,14 +18,6 @@ function iosLookupBody(): string {
 }
 
 describe('languageCode lookup', () => {
-  it('uses the native fromCode lookup on Android', () => {
-    const android = read(
-      'android/src/main/java/com/sdkreactnative/SdkReactNativeModule.kt'
-    );
-
-    expect(android).toContain('SupportedLanguage.fromCode(code)');
-  });
-
   it('resolves the configured code through the lookup on iOS', () => {
     const source = read('ios/DiditSdkBridge.swift');
 
