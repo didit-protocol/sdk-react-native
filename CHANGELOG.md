@@ -1,14 +1,30 @@
 ## 4.18.1
 
-React Native 4.18.1 and `@didit-protocol/auth-react-native` 0.1.8 pin iOS 4.18.1 and Android 4.18.0. Rebuild the native app after upgrading. Expo apps using the config plugin should rerun prebuild before rebuilding.
+React Native 4.18.1 and `@didit-protocol/auth-react-native` 0.1.8 use the native SDKs iOS 4.18.1 and Android 4.18.0 (before: 4.16.2 on both). Options, events and results of the verification API are unchanged.
 
-- On iOS, the camera now attaches its preview on the capture session queue. This fixes a freeze or black preview when document, selfie or face capture opens as video recording starts.
-- If an age estimation selfie times out on iOS, the app returns to the selfie instructions with a retry message.
-- The iOS bridge now accepts mixed case, underscores and the aliases `iw` and `sr-ME` in `languageCode`, matching Android.
-- The iOS workflow bank step updates the bank picker, consent review and completion summary. The native release also updates biometric consent, spacing, translations and sandbox sample selection.
-- Android adds biometric consent text, sandbox sample selection and guidance for capturing a second passport page. The release keeps the Android resource names from 4.16.2.
+To upgrade, rebuild the native app. If your app has both packages, upgrade both together.
 
-Verification and authentication options, events and results are unchanged. Standalone Bank Link remains disabled.
+- iOS with your own Podfile: change the version in the address of the `DiditSDK` pod, and of `DiditSDK/Auth` if you have it, to 4.18.1 (`.../sdk-ios/4.18.1/DiditSDK.podspec`), then run `pod install`. With the old address `pod install` reports a version conflict.
+- iOS with Swift Package Manager linkage: leave the Podfile as it is and run `pod install`.
+- Expo with the config plugin: run prebuild again. The plugin sets the version of the verification SDK. If you set `iosPodspecUrl` or added a `DiditSDK/Auth` line yourself, change its version to 4.18.1 first.
+- Android: nothing to change.
+
+What your users see new:
+
+- Camera on iPhone and iPad: opening the document, selfie or face camera no longer freezes the screen or shows a black preview when it falls together with the start of video recording.
+- Biometric consent, where the person has to give it: one screen without a checkbox, with one button to agree and continue. It says in four short paragraphs what is collected, why, who has it and for how long, with a link to the policy, in 54 languages.
+- Bank step in a workflow: clearer screens to choose the country and the bank, check what is shared and see what was connected, the same as on the web.
+- ID with two sides: after the front is accepted, Back no longer leads to the front again, so the next photo is always taken as the back.
+- Age estimation on iPhone and iPad: a selfie that runs out of time, for example in poor light, returns to the instructions with a message to try again. Before, the processing screen stayed open.
+- Russian internal passport: the second photo asks for the page with the issue date, not for the back of the document.
+- Questionnaires: a dropdown hint without a translation no longer appears in another language.
+
+For developers:
+
+- iOS: `languageCode` now accepts upper and lower case, underscores and the aliases `iw` and `sr-ME`, as Android does.
+- Sandbox: the document choice lists the sample documents of the session, and the upload screen offers only the one that fits the chosen country and type.
+- Android: every resource name of 4.16.2 is still there, so apps that refer to one keep building.
+- Standalone Bank Link is still switched off in this release.
 
 ## 4.16.2
 
