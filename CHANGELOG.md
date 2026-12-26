@@ -4,18 +4,18 @@ React Native 4.18.1 and `@didit-protocol/auth-react-native` 0.1.8 use the native
 
 What your users see new:
 
-- Camera on iPhone: opening the document, selfie or face camera no longer freezes the screen or shows a black preview when it falls together with the start of video recording.
-- Biometric consent, where the person has to give it: one screen in place of a checkbox and a button. It says in four short paragraphs what is collected, why, who has it and for how long, with a link to the policy, in 54 languages.
+- Camera on iPhone and iPad: opening the document, selfie or face camera no longer freezes the screen or shows a black preview when it falls together with the start of video recording.
+- Biometric consent, where the person has to give it: one screen without a checkbox, with one button to agree and continue. It says in four short paragraphs what is collected, why, who has it and for how long, with a link to the policy, in 54 languages.
 - Bank step in a workflow: clearer screens to choose the country and the bank, check what is shared and see what was connected, the same as on the web.
 - ID with two sides: after the front is accepted, Back no longer leads to the front again, so the next photo is always taken as the back.
-- Age estimation on iPhone: a selfie that runs out of time, for example in poor light, returns to the instructions with a message to try again. Before, the processing screen stayed open.
+- Age estimation on iPhone and iPad: a selfie that runs out of time, for example in poor light, returns to the instructions with a message to try again. Before, the processing screen stayed open.
 - Russian internal passport: the second photo asks for the page with the issue date, not for the back of the document.
 - Questionnaires: a dropdown hint without a translation no longer appears in another language.
 
 For developers:
 
-- iPhone: `languageCode` now accepts upper and lower case, underscores and the aliases `iw` and `sr-ME`, as Android does.
-- Sandbox: the document choice lists the sample documents that fit the chosen country and type.
+- iOS: `languageCode` now accepts upper and lower case, underscores and the aliases `iw` and `sr-ME`, as Android does.
+- Sandbox: the document choice lists the sample documents of the session, and the upload screen offers only the one that fits the chosen country and type.
 - Android: every resource name of 4.16.2 is still there, so apps that refer to one keep building.
 - Standalone Bank Link is still switched off in this release.
 
