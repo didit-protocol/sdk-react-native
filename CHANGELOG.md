@@ -2,10 +2,11 @@
 
 React Native 4.18.1 and `@didit-protocol/auth-react-native` 0.1.8 use the native SDKs iOS 4.18.1 and Android 4.18.0 (before: 4.16.2 on both). Options, events and results of the verification API are unchanged.
 
-To upgrade, rebuild the native app:
+To upgrade, rebuild the native app. If your app has both packages, upgrade both together.
 
-- Your own Podfile: change the version in the address of the `DiditSDK` pod to 4.18.1 (`.../sdk-ios/4.18.1/DiditSDK.podspec`), then run `pod install`. With the old address `pod install` reports a version conflict.
-- Expo with the config plugin: run prebuild again. The plugin sets the version.
+- iOS with your own Podfile: change the version in the address of the `DiditSDK` pod, and of `DiditSDK/Auth` if you have it, to 4.18.1 (`.../sdk-ios/4.18.1/DiditSDK.podspec`), then run `pod install`. With the old address `pod install` reports a version conflict.
+- iOS with Swift Package Manager linkage: leave the Podfile as it is and run `pod install`.
+- Expo with the config plugin: run prebuild again. The plugin sets the version of the verification SDK. If you set `iosPodspecUrl` or added a `DiditSDK/Auth` line yourself, change its version to 4.18.1 first.
 - Android: nothing to change.
 
 What your users see new:
