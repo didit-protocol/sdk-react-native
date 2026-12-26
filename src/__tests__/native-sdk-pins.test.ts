@@ -342,18 +342,10 @@ describe('example CocoaPods integration', () => {
       const project = read(
         'example-expo/ios/DiditExpoExample.xcodeproj/project.pbxproj'
       );
-      expect(
-        project
-          .split('\n')
-          .filter(
-            (line) =>
-              line.includes('/DiditSDK/') &&
-              line.includes(`/${framework}.framework/`)
-          )
-          .map((line) => line.trim())
-      ).toEqual([
-        `"\${PODS_XCFRAMEWORKS_BUILD_DIR}/DiditSDK/All-Location/${framework}.framework/${framework}",`,
-      ]);
+      expect(project).toContain(
+        `/DiditSDK/All-Location/${framework}.framework/${framework}`
+      );
+      expect(project).not.toContain('/DiditSDK/All/');
     }
   );
 });

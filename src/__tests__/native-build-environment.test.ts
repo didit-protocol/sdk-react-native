@@ -111,7 +111,7 @@ it('runs Android setup even when Turbo caches the bare example', () => {
   ]) {
     const index = steps.findIndex((step) => step.startsWith(name + '\n'));
     expect(index).toBeGreaterThan(previous);
-    expect(steps[index]).not.toMatch(/^        if:/m);
+    expect(steps[index]).not.toMatch(/^ {8}if:/m);
     previous = index;
   }
 });
