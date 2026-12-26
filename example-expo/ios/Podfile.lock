@@ -2136,7 +2136,7 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
-  DiditSDK: 02dd138ad6429e6f36df44d215ce9c4788b28939
+  DiditSDK: cdf113009a741f0dc1eab93cfec77fc865b5138f
   EXConstants: bfe4ae4e5d882e2e0b130e049665d0af4f4cc1b8
   Expo: a43f44ff1e3a1c73fcabba766e13a38dea22236a
   ExpoAsset: dc4f25f84886120f82b23233bba563ea7afa88f5
@@ -2219,7 +2219,7 @@ SPEC CHECKSUMS:
   ReactCodegen: c32ea010ee2565103b86c99f10f2861b0b1b97fe
   ReactCommon: e22f6e537e566de4c61121da2139a1980caff948
   ReactNativeDependencies: cf54df6d13f5ce7007dacd6a14eefb7b9b78bb5a
-  SdkReactNative: ea728cad0eed6305d500f6aaf7245d4046ed1fcb
+  SdkReactNative: 6385823fa82a7e2e5d0c16e78744fd2d3e8fefd4
   Yoga: 90687fcd1ebd927341caed917696d692813c0b24
 
 PODFILE CHECKSUM: 1c9dfbfcb69942fced023f2f9bdde1e0c8611ac2

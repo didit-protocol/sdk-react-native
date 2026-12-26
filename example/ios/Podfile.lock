@@ -2758,7 +2758,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
-  DiditAuthReactNative: ee6ca45a5948236663b74d95f33f8e5f01fbe0ec
+  DiditAuthReactNative: 4a9d3a5fee9f89e6bfb5a254e5d14446928608db
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6
   FBLazyVector: a293a88992c4c33f0aee184acab0b64a08ff9458
@@ -2834,7 +2834,7 @@ SPEC CHECKSUMS:
   ReactAppDependencyProvider: ebcf3a78dc1bcdf054c9e8d309244bade6b31568
   ReactCodegen: 11c08ff43a62009d48c71de000352e4515918801
   ReactCommon: 424cc34cf5055d69a3dcf02f3436481afb8b0f6f
-  SdkReactNative: ea728cad0eed6305d500f6aaf7245d4046ed1fcb
+  SdkReactNative: 77638d5982cc541654d42d81c12d8deeb7f3ae2f
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: 6ca93c8c13f56baeec55eb608577619b17a4d64e
 
