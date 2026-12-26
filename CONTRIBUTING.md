@@ -138,7 +138,7 @@ The wrapper version (`version` in `package.json`) and the native Didit SDK versi
 
 This one field drives both iOS resolution paths: the CocoaPods raw-podspec URL and the SwiftPM `exactVersion` requirement (`$DiditSdkIosLinkage = 'spm'`). A bump must therefore have both a matching git tag **and** the SPM release assets (`DiditSDK*.xcframework.zip`) published on that `sdk-ios` release, or SwiftPM consumers fail to resolve.
 
-The private `packages/auth-react-native` package declares the same pins in its own `package.json`; bump both files together, because `src/__tests__/native-sdk-pins.test.ts` fails when they differ and one app can link both packages.
+Update `packages/auth-react-native/package.json` at the same time. An app can link both packages, so their native pins must match. The pin tests also check the bare example's SwiftPM resolution, the generated Expo Podfile and both examples' CocoaPods locks.
 
 `SdkReactNative.podspec` and `app.plugin.js` derive the iOS pin from `diditNativeSdkVersions.ios`; `android/build.gradle` reads `diditNativeSdkVersions.android`. The README's release URL is checked by `src/__tests__/native-sdk-pins.test.ts`. Only bump release pins once the matching native artifacts exist.
 

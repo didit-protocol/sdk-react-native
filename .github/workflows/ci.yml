@@ -137,7 +137,7 @@ jobs:
         working-directory: example-expo/android
         run: |
           ./gradlew :app:assembleDebug --no-daemon --console=plain -PreactNativeArchitectures=arm64-v8a
-          echo "Bare and Expo Android examples built at \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
+          echo "Bare and Expo Android build checks passed at \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
 
   android-release-minified:
     name: Minified Android release launches
@@ -293,7 +293,7 @@ jobs:
           xcodebuild build -workspace DiditExpoExample.xcworkspace \
             -scheme DiditExpoExample -configuration Debug \
             -destination 'generic/platform=iOS Simulator' | xcbeautify
-          echo "Bare and Expo iOS examples built at \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
+          echo "Bare and Expo iOS build checks passed at \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Test iOS bridge against released native SDK
         working-directory: example/ios
