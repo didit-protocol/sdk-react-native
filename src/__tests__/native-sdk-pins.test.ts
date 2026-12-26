@@ -26,6 +26,11 @@ const podspecUrlRefs = (contents: string): string[] =>
     String(match[1])
   );
 
+const lockedPods = (app: string) =>
+  read(`${app}/ios/Podfile.lock`)
+    .split('\n')
+    .filter((line) => /^  - (Didit|SdkReactNative)/.test(line));
+
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
 const EXPO_PODFILE = [
@@ -225,16 +230,18 @@ describe('hand-maintained pins stay in lockstep', () => {
     expect(podspecUrlRefs(read('example-expo/ios/Podfile'))).toEqual([
       declaredIosVersion,
     ]);
-    expect(lock).toContain(`DiditSDK/All-Location (${declaredIosVersion})`);
-    expect(new Set(podspecUrlRefs(lock))).toEqual(new Set([declaredIosVersion]));
+    expect(lockedPods('example-expo')).toContain(
+      `  - DiditSDK/All-Location (${declaredIosVersion})`
+    );
+    expect(new Set(podspecUrlRefs(lock))).toEqual(
+      new Set([declaredIosVersion])
+    );
   });
 
   it.each(['example', 'example-expo'])(
     '%s locks the current wrapper version',
     (app) => {
-      expect(read(`${app}/ios/Podfile.lock`)).toContain(
-        `SdkReactNative (${pkg.version}):`
-      );
+      expect(lockedPods(app)).toContain(`  - SdkReactNative (${pkg.version}):`);
     }
   );
 
@@ -263,8 +270,8 @@ describe('authentication package pins', () => {
   });
 
   it('locks the bare example to the authentication wrapper version', () => {
-    expect(read('example/ios/Podfile.lock')).toContain(
-      `DiditAuthReactNative (${authPackage.version}):`
+    expect(lockedPods('example')).toContain(
+      `  - DiditAuthReactNative (${authPackage.version}):`
     );
   });
 

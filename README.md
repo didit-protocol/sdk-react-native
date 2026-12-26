@@ -2,9 +2,13 @@
 
 A React Native wrapper for the Didit Identity Verification SDK. Supports both iOS and Android with a unified TypeScript API built on React Native's New Architecture (TurboModules).
 
-Authentication is being prepared as the separate
-[`@didit-protocol/auth-react-native`](packages/auth-react-native/README.md) package.
-It is private and unavailable until the native DiditAuth integration is ready.
+For sign-in, use the separate [authentication package](packages/auth-react-native/README.md).
+Both packages pin the same native SDKs. Rebuild your app after updating them.
+
+| React Native package | Version | iOS SDK | Android SDK |
+| --- | --- | --- | --- |
+| `@didit-protocol/sdk-react-native` | 4.18.1 | 4.18.1 | 4.18.0 |
+| `@didit-protocol/auth-react-native` | 0.1.8 | 4.18.1 | 4.18.0 |
 
 ## Requirements
 

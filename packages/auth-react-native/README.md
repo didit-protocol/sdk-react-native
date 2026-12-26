@@ -12,9 +12,9 @@ npm install @didit-protocol/auth-react-native
 yarn add @didit-protocol/auth-react-native
 ```
 
-The package pins the native SDK release in `diditNativeSdkVersions` in its
-`package.json` (4.18.1), which includes DiditAuth. Rebuild the native app after
-installing (`cd ios && pod install`, then run the app).
+Version 0.1.8 pins iOS 4.18.1 and Android 4.18.0 in
+`diditNativeSdkVersions`, matching the verification package 4.18.1.
+Rebuild the native app after installing (`cd ios && pod install`, then run the app).
 
 ## Requirements
 

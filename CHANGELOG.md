@@ -1,3 +1,15 @@
+## 4.18.1
+
+React Native 4.18.1 and `@didit-protocol/auth-react-native` 0.1.8 pin iOS 4.18.1 and Android 4.18.0. Rebuild the native app after upgrading. Expo apps using the config plugin should rerun prebuild before rebuilding.
+
+- On iOS, the camera now attaches its preview on the capture session queue. This fixes a freeze or black preview when document, selfie or face capture opens as video recording starts.
+- If an age estimation selfie times out on iOS, the app returns to the selfie instructions with a retry message.
+- The iOS bridge now accepts mixed case, underscores and the aliases `iw` and `sr-ME` in `languageCode`, matching Android.
+- The iOS workflow bank step updates the bank picker, consent review and completion summary. The native release also updates biometric consent, spacing, translations and sandbox sample selection.
+- Android adds biometric consent text, sandbox sample selection and guidance for capturing a second passport page. The release keeps the Android resource names from 4.16.2.
+
+Verification and authentication options, events and results are unchanged. Standalone Bank Link remains disabled.
+
 ## 4.16.2
 
 Pins the iOS and Android native SDKs exactly to 4.16.2 (from 4.15.6), which also brings the changes of native 4.16.0 and 4.16.1.
