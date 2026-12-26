@@ -29,7 +29,7 @@ const podspecUrlRefs = (contents: string): string[] =>
 const lockedPods = (app: string) =>
   read(`${app}/ios/Podfile.lock`)
     .split('\n')
-    .filter((line) => /^  - (Didit|SdkReactNative)/.test(line));
+    .filter((line) => /^ {2}- (Didit|SdkReactNative)/.test(line));
 
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
