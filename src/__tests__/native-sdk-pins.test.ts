@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -25,6 +26,11 @@ const podspecUrlRefs = (contents: string): string[] =>
   Array.from(contents.matchAll(PODSPEC_URL_PATTERN), (match) =>
     String(match[1])
   );
+
+const lockedPods = (app: string) =>
+  read(`${app}/ios/Podfile.lock`)
+    .split('\n')
+    .filter((line) => /^ {2}- (Didit|SdkReactNative)/.test(line));
 
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
@@ -206,6 +212,40 @@ describe('hand-maintained pins stay in lockstep', () => {
     expect(podspecUrlRefs(podfile)).toEqual([]);
   });
 
+  it('locks the bare example to the declared SwiftPM release', () => {
+    const { pins } = JSON.parse(
+      read(
+        'example/ios/SdkReactNativeExample.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+      )
+    );
+    expect(pins).toContainEqual(
+      expect.objectContaining({
+        identity: 'sdk-ios',
+        state: expect.objectContaining({ version: declaredIosVersion }),
+      })
+    );
+  });
+
+  it('keeps the generated Expo Podfile and lock on the iOS release', () => {
+    const lock = read('example-expo/ios/Podfile.lock');
+    expect(podspecUrlRefs(read('example-expo/ios/Podfile'))).toEqual([
+      declaredIosVersion,
+    ]);
+    expect(lockedPods('example-expo')).toContain(
+      `  - DiditSDK/All-Location (${declaredIosVersion})`
+    );
+    expect(new Set(podspecUrlRefs(lock))).toEqual(
+      new Set([declaredIosVersion])
+    );
+  });
+
+  it.each(['example', 'example-expo'])(
+    '%s locks the current wrapper version',
+    (app) => {
+      expect(lockedPods(app)).toContain(`  - SdkReactNative (${pkg.version}):`);
+    }
+  );
+
   it('android/build.gradle pins the declared Android version', () => {
     const gradle = read('android/build.gradle');
 
@@ -228,6 +268,12 @@ describe('authentication package pins', () => {
       ios: declaredIosVersion,
       android: declaredAndroidVersion,
     });
+  });
+
+  it('locks the bare example to the authentication wrapper version', () => {
+    expect(lockedPods('example')).toContain(
+      `  - DiditAuthReactNative (${authPackage.version}):`
+    );
   });
 
   it('derives the DiditSDK/Auth dependency from its package.json', () => {
@@ -255,4 +301,51 @@ describe('authentication package pins', () => {
     expect(gradle).toContain('me.didit:didit-auth:${nativePins.android}');
     expect(gradle).toContain('content { includeGroup "me.didit" }');
   });
+});
+
+describe('example CocoaPods integration', () => {
+  function checksum(app: string, pod: string) {
+    const lock = read(`${app}/ios/Podfile.lock`);
+    const value = lock.match(
+      new RegExp(`^  ${pod}: ([a-f0-9]{40})$`, 'm')
+    )?.[1];
+    expect(value).toBeDefined();
+    return value;
+  }
+
+  it.each([
+    ['example', 'SdkReactNative', 'SdkReactNative.podspec'],
+    ['example-expo', 'SdkReactNative', 'SdkReactNative.podspec'],
+    [
+      'example',
+      'DiditAuthReactNative',
+      'packages/auth-react-native/DiditAuthReactNative.podspec',
+    ],
+  ])(
+    '%s locks the evaluated %s spec instead of its Ruby source',
+    (app, pod, path) => {
+      expect(checksum(app, pod)).not.toBe(
+        createHash('sha1').update(read(path)).digest('hex')
+      );
+    }
+  );
+
+  it('distinguishes SwiftPM and CocoaPods wrapper specs', () => {
+    expect(checksum('example', 'SdkReactNative')).not.toBe(
+      checksum('example-expo', 'SdkReactNative')
+    );
+  });
+
+  it.each(['DiditSDK', 'OpenSSL'])(
+    'embeds %s from the locked Expo variant',
+    (framework) => {
+      const project = read(
+        'example-expo/ios/DiditExpoExample.xcodeproj/project.pbxproj'
+      );
+      expect(project).toContain(
+        `/DiditSDK/All-Location/${framework}.framework/${framework}`
+      );
+      expect(project).not.toContain('/DiditSDK/All/');
+    }
+  );
 });

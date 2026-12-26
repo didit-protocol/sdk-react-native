@@ -1,5 +1,5 @@
 PODS:
-  - DiditSDK/All (4.3.1)
+  - DiditSDK/All-Location (4.18.1)
   - EXConstants (55.0.14):
     - ExpoModulesCore
   - Expo (55.0.15):
@@ -1849,8 +1849,8 @@ PODS:
     - React-utils (= 0.83.0)
     - ReactNativeDependencies
   - ReactNativeDependencies (0.83.0)
-  - SdkReactNative (4.3.1):
-    - DiditSDK/All (= 4.3.1)
+  - SdkReactNative (4.18.1):
+    - DiditSDK/All-Location (= 4.18.1)
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1875,7 +1875,7 @@ PODS:
   - Yoga (0.0.0)
 
 DEPENDENCIES:
-  - DiditSDK/All (from `https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.3.1/DiditSDK.podspec`)
+  - DiditSDK/All-Location (from `https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.1/DiditSDK.podspec`)
   - EXConstants (from `../node_modules/expo-constants/ios`)
   - Expo (from `../node_modules/expo`)
   - ExpoAsset (from `../node_modules/expo-asset/ios`)
@@ -1964,7 +1964,7 @@ DEPENDENCIES:
 
 EXTERNAL SOURCES:
   DiditSDK:
-    :podspec: https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.3.1/DiditSDK.podspec
+    :podspec: https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.1/DiditSDK.podspec
   EXConstants:
     :path: "../node_modules/expo-constants/ios"
   Expo:
@@ -2136,7 +2136,7 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
-  DiditSDK: 915df5557629af1796d99cfb05ca6732d80b08b9
+  DiditSDK: cdf113009a741f0dc1eab93cfec77fc865b5138f
   EXConstants: bfe4ae4e5d882e2e0b130e049665d0af4f4cc1b8
   Expo: a43f44ff1e3a1c73fcabba766e13a38dea22236a
   ExpoAsset: dc4f25f84886120f82b23233bba563ea7afa88f5
@@ -2219,9 +2219,9 @@ SPEC CHECKSUMS:
   ReactCodegen: c32ea010ee2565103b86c99f10f2861b0b1b97fe
   ReactCommon: e22f6e537e566de4c61121da2139a1980caff948
   ReactNativeDependencies: cf54df6d13f5ce7007dacd6a14eefb7b9b78bb5a
-  SdkReactNative: 69a3870f1e71b52fb92379e9d7ca5bdffbe03fed
+  SdkReactNative: 6385823fa82a7e2e5d0c16e78744fd2d3e8fefd4
   Yoga: 90687fcd1ebd927341caed917696d692813c0b24
 
-PODFILE CHECKSUM: 8a233d01a863787478346e8c9dba44afa0b99106
+PODFILE CHECKSUM: 1c9dfbfcb69942fced023f2f9bdde1e0c8611ac2
 
 COCOAPODS: 1.16.2

@@ -96,3 +96,22 @@ it('invalidates the iOS build cache when Location is toggled', () => {
 
   expect(disabled.tasks[0].hash).not.toBe(enabled.tasks[0].hash);
 });
+
+it('runs Android setup even when Turbo caches the bare example', () => {
+  const workflow = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8');
+  const steps = workflow
+    .split('  build-android:\n')[1]!
+    .split('\n      - name: ');
+  let previous = 0;
+  for (const name of [
+    'Install JDK',
+    'Finalize Android SDK',
+    'Cache Gradle',
+    'Build Expo example for Android',
+  ]) {
+    const index = steps.findIndex((step) => step.startsWith(name + '\n'));
+    expect(index).toBeGreaterThan(previous);
+    expect(steps[index]).not.toMatch(/^ {8}if:/m);
+    previous = index;
+  }
+});
