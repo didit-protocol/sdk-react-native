@@ -26,6 +26,11 @@ const podspecUrlRefs = (contents: string): string[] =>
     String(match[1])
   );
 
+const lockedPods = (app: string) =>
+  read(`${app}/ios/Podfile.lock`)
+    .split('\n')
+    .filter((line) => /^ {2}- (Didit|SdkReactNative)/.test(line));
+
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
 const EXPO_PODFILE = [
@@ -206,6 +211,40 @@ describe('hand-maintained pins stay in lockstep', () => {
     expect(podspecUrlRefs(podfile)).toEqual([]);
   });
 
+  it('locks the bare example to the declared SwiftPM release', () => {
+    const { pins } = JSON.parse(
+      read(
+        'example/ios/SdkReactNativeExample.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+      )
+    );
+    expect(pins).toContainEqual(
+      expect.objectContaining({
+        identity: 'sdk-ios',
+        state: expect.objectContaining({ version: declaredIosVersion }),
+      })
+    );
+  });
+
+  it('keeps the generated Expo Podfile and lock on the iOS release', () => {
+    const lock = read('example-expo/ios/Podfile.lock');
+    expect(podspecUrlRefs(read('example-expo/ios/Podfile'))).toEqual([
+      declaredIosVersion,
+    ]);
+    expect(lockedPods('example-expo')).toContain(
+      `  - DiditSDK/All-Location (${declaredIosVersion})`
+    );
+    expect(new Set(podspecUrlRefs(lock))).toEqual(
+      new Set([declaredIosVersion])
+    );
+  });
+
+  it.each(['example', 'example-expo'])(
+    '%s locks the current wrapper version',
+    (app) => {
+      expect(lockedPods(app)).toContain(`  - SdkReactNative (${pkg.version}):`);
+    }
+  );
+
   it('android/build.gradle pins the declared Android version', () => {
     const gradle = read('android/build.gradle');
 
@@ -228,6 +267,12 @@ describe('authentication package pins', () => {
       ios: declaredIosVersion,
       android: declaredAndroidVersion,
     });
+  });
+
+  it('locks the bare example to the authentication wrapper version', () => {
+    expect(lockedPods('example')).toContain(
+      `  - DiditAuthReactNative (${authPackage.version}):`
+    );
   });
 
   it('derives the DiditSDK/Auth dependency from its package.json', () => {

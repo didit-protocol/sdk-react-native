@@ -14,7 +14,10 @@ buildscript {
 
 allprojects {
   repositories {
-        maven { url "https://raw.githubusercontent.com/didit-protocol/sdk-android/main/repository" }
+        maven {
+            url "https://raw.githubusercontent.com/didit-protocol/sdk-android/main/repository"
+            content { includeGroup "me.didit" }
+        }
     google()
     mavenCentral()
     maven { url 'https://www.jitpack.io' }
