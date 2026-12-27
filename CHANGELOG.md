@@ -1,3 +1,13 @@
+## 4.18.2
+
+React Native and Expo use iOS 4.18.2 and Android 4.18.1.
+The camera moves more smoothly between steps and takes clearer document photos.
+The verification options, events and results are unchanged.
+
+Upgrade `@didit-protocol/sdk-react-native` to 4.18.2.
+If you also use `@didit-protocol/auth-react-native`, upgrade it to 0.1.9 in the same build.
+Run prebuild again for Expo and rebuild your native app.
+
 ## 4.18.1
 
 React Native 4.18.1 and `@didit-protocol/auth-react-native` 0.1.8 use the native SDKs iOS 4.18.1 and Android 4.18.0 (before: 4.16.2 on both). Options, events and results of the verification API are unchanged.

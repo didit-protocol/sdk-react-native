@@ -7,8 +7,8 @@ Both packages pin the same native SDKs. Rebuild your app after updating them.
 
 | React Native package | Version | iOS SDK | Android SDK |
 | --- | --- | --- | --- |
-| `@didit-protocol/sdk-react-native` | 4.18.1 | 4.18.1 | 4.18.0 |
-| `@didit-protocol/auth-react-native` | 0.1.8 | 4.18.1 | 4.18.0 |
+| `@didit-protocol/sdk-react-native` | 4.18.2 | 4.18.2 | 4.18.1 |
+| `@didit-protocol/auth-react-native` | 0.1.9 | 4.18.2 | 4.18.1 |
 
 ## Requirements
 
@@ -293,7 +293,7 @@ The iOS podspec URL is derived from the native SDK version this package pins (`d
 [
   "@didit-protocol/sdk-react-native",
   {
-    "iosPodspecUrl": "https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.1/DiditSDK.podspec"
+    "iosPodspecUrl": "https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.2/DiditSDK.podspec"
   }
 ]
 ```
@@ -334,7 +334,7 @@ didit_sdk_subspec = case $DiditSdkIosVariant
                     else
                       raise "Invalid $DiditSdkIosVariant '#{$DiditSdkIosVariant}'. Supported values: all, core, autodetection, nfc."
                     end
-pod didit_sdk_subspec, :podspec => 'https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.1/DiditSDK.podspec'
+pod didit_sdk_subspec, :podspec => 'https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.2/DiditSDK.podspec'
 ```
 
 ##### Swift Package Manager (optional)
