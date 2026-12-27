@@ -1,5 +1,5 @@
 PODS:
-  - DiditSDK/All-Location (4.18.1)
+  - DiditSDK/All-Location (4.18.2)
   - EXConstants (55.0.14):
     - ExpoModulesCore
   - Expo (55.0.15):
@@ -1849,8 +1849,8 @@ PODS:
     - React-utils (= 0.83.0)
     - ReactNativeDependencies
   - ReactNativeDependencies (0.83.0)
-  - SdkReactNative (4.18.1):
-    - DiditSDK/All-Location (= 4.18.1)
+  - SdkReactNative (4.18.2):
+    - DiditSDK/All-Location (= 4.18.2)
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1875,7 +1875,7 @@ PODS:
   - Yoga (0.0.0)
 
 DEPENDENCIES:
-  - DiditSDK/All-Location (from `https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.1/DiditSDK.podspec`)
+  - DiditSDK/All-Location (from `https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.2/DiditSDK.podspec`)
   - EXConstants (from `../node_modules/expo-constants/ios`)
   - Expo (from `../node_modules/expo`)
   - ExpoAsset (from `../node_modules/expo-asset/ios`)
@@ -1964,7 +1964,7 @@ DEPENDENCIES:
 
 EXTERNAL SOURCES:
   DiditSDK:
-    :podspec: https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.1/DiditSDK.podspec
+    :podspec: https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.18.2/DiditSDK.podspec
   EXConstants:
     :path: "../node_modules/expo-constants/ios"
   Expo:
@@ -2136,7 +2136,7 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
-  DiditSDK: cdf113009a741f0dc1eab93cfec77fc865b5138f
+  DiditSDK: c3ab52abb26737b4fc7911404193950b98068c49
   EXConstants: bfe4ae4e5d882e2e0b130e049665d0af4f4cc1b8
   Expo: a43f44ff1e3a1c73fcabba766e13a38dea22236a
   ExpoAsset: dc4f25f84886120f82b23233bba563ea7afa88f5
@@ -2148,7 +2148,7 @@ SPEC CHECKSUMS:
   ExpoModulesCore: 04cfca35843acea9499480d2c6fa7369831c66ab
   ExpoModulesJSI: 4f9a951679fdfbfca1e4feb5c1e10df045333a5a
   FBLazyVector: 7c1d69992204c5ec452eeefa4a24b0ff311709c8
-  hermes-engine: b743399f8ce585a1d9eefac985305ab575defeb0
+  hermes-engine: 75b772e32d2ea7686d65bb780f5cb7e654ae2cdd
   RCTDeprecation: dbbb85eae640e3b43cc16462d0476b00ca5959ae
   RCTRequired: 7047b18af29a76069818fd3fa0f4df423483abab
   RCTSwiftUI: 5928f7ca7e9e2f1a82d85d4c79ea3065137ad81c
@@ -2157,7 +2157,7 @@ SPEC CHECKSUMS:
   React: f6f8fc5c01e77349cdfaf49102bcb928ac31d8ed
   React-callinvoker: 3e62a849bda1522c6422309c02f5dc3210bc5359
   React-Core: 107092273c9178bb015aee2af302ed1340e59da3
-  React-Core-prebuilt: 0e4660365d383fdf8e1a6efa76d4b5c4b7136c68
+  React-Core-prebuilt: d551e744938521b575c504f0d0f1380d36ab8bd6
   React-CoreModules: 0b3b55b0b3954812ee0d67d85960bd7b42268336
   React-cxxreact: a76c6a3b36b20e777542946c20bebf67acbb631c
   React-debug: f9dda2791d3ebe2078bc6102641edab77917efb7
@@ -2218,10 +2218,10 @@ SPEC CHECKSUMS:
   ReactAppDependencyProvider: ebcf3a78dc1bcdf054c9e8d309244bade6b31568
   ReactCodegen: c32ea010ee2565103b86c99f10f2861b0b1b97fe
   ReactCommon: e22f6e537e566de4c61121da2139a1980caff948
-  ReactNativeDependencies: cf54df6d13f5ce7007dacd6a14eefb7b9b78bb5a
-  SdkReactNative: 6385823fa82a7e2e5d0c16e78744fd2d3e8fefd4
+  ReactNativeDependencies: 81af679c1790f8a2daa8adc99b372d0c8bfad29b
+  SdkReactNative: 963ccfb7f8e6d7087a2cf0ccf77acb1756f537fd
   Yoga: 90687fcd1ebd927341caed917696d692813c0b24
 
-PODFILE CHECKSUM: 1c9dfbfcb69942fced023f2f9bdde1e0c8611ac2
+PODFILE CHECKSUM: 91647437d7583886d35c4e5139f0e10dad026ce9
 
 COCOAPODS: 1.16.2
