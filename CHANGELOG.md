@@ -1,3 +1,17 @@
+## 4.19.0
+
+React Native and Expo use iOS 4.19.0 and Android 4.19.0.
+The verification options, events and results are unchanged.
+
+- Phone and email steps: the number is grouped while the person types, digits in any script are accepted, and the fields and channel choice are easier to read.
+- Biometric consent and "How your data is used" are easier to read, also on small phones.
+- Bank step: banks that open Didit's own sign-in page now open from the app, and the receipt appears as soon as the bank confirms the accounts.
+- Document camera: the preview no longer turns black while the camera starts.
+
+Upgrade `@didit-protocol/sdk-react-native` to 4.19.0.
+If you also use `@didit-protocol/auth-react-native`, upgrade it to 0.1.10 in the same build.
+Run prebuild again for Expo and rebuild your native app.
+
 ## 4.18.2
 
 React Native and Expo use iOS 4.18.2 and Android 4.18.1.
