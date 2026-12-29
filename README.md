@@ -614,6 +614,8 @@ const result = await startVerificationWithWorkflow('your-workflow-id', {
 
 ## Verification Results
 
+> **The result in the app is only for the screen.** Grant access only on your server, after the signed [webhook](https://docs.didit.me/integration/webhooks) or a server call to the Didit API confirms the status.
+
 Both `startVerification` and `startVerificationWithWorkflow` return a `Promise<VerificationResult>`. The result is a discriminated union — use the `type` field to determine the outcome.
 
 ### Result Types
