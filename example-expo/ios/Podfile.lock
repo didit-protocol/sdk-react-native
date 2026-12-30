@@ -1,5 +1,5 @@
 PODS:
-  - DiditSDK/All-Location (4.19.0)
+  - DiditSDK/All-Location (4.19.1)
   - EXConstants (55.0.14):
     - ExpoModulesCore
   - Expo (55.0.15):
@@ -1849,8 +1849,8 @@ PODS:
     - React-utils (= 0.83.0)
     - ReactNativeDependencies
   - ReactNativeDependencies (0.83.0)
-  - SdkReactNative (4.19.0):
-    - DiditSDK/All-Location (= 4.19.0)
+  - SdkReactNative (4.19.1):
+    - DiditSDK/All-Location (= 4.19.1)
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1875,7 +1875,7 @@ PODS:
   - Yoga (0.0.0)
 
 DEPENDENCIES:
-  - DiditSDK/All-Location (from `https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.0/DiditSDK.podspec`)
+  - DiditSDK/All-Location (from `https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.1/DiditSDK.podspec`)
   - EXConstants (from `../node_modules/expo-constants/ios`)
   - Expo (from `../node_modules/expo`)
   - ExpoAsset (from `../node_modules/expo-asset/ios`)
@@ -1964,7 +1964,7 @@ DEPENDENCIES:
 
 EXTERNAL SOURCES:
   DiditSDK:
-    :podspec: https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.0/DiditSDK.podspec
+    :podspec: https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.1/DiditSDK.podspec
   EXConstants:
     :path: "../node_modules/expo-constants/ios"
   Expo:
