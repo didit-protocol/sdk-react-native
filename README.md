@@ -494,6 +494,31 @@ await startVerification(token, { languageCode: 'fr' });
 await startVerification(token);
 ```
 
+#### Android resource filters
+
+Keep using `languageCode: 'he'` for Hebrew and `'id'` for Indonesian. If your
+app filters Android resources, Android can fall back to English when the filter
+drops the legacy qualifier. Add `iw` alongside `he` and `in` alongside `id`
+only for languages you already include. Leave unfiltered apps unchanged.
+
+For example, an app keeping English, Hebrew and Indonesian can use this in
+`android/app/build.gradle` under `defaultConfig`:
+
+```groovy
+resourceConfigurations += ["en", "he", "iw", "id", "in"]
+```
+
+In Expo, list the SDK plugin **before** `expo-localization` so its Gradle mod
+sees the generated filter. It extends single-line Groovy literal lists in
+`resourceConfigurations += [...]`, `localeFilters += [...]` and `resConfigs "…"`,
+including `b+he` and `b+id`. Check the generated file after prebuild. For bare
+projects, Kotlin DSL, computed or regional filters, or plugins that write later,
+keep the pairs in the host filter or the plugin that generates it.
+
+Android SDK 4.19.0 includes Hebrew `iw` resources. Pass `he` for Hebrew on this
+version. Explicit `he-IL` support requires a native update. Indonesian requires a
+native SDK that ships `values-in`, which 4.19.0 lacks.
+
 ### `showLanguageSelector`
 
 Set this to `true` to let users change the verification language from the welcome screen. The selector is hidden by default.
