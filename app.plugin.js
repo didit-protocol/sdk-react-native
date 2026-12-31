@@ -299,8 +299,15 @@ function preserveAndroidLocales(contents) {
   // Track only direct Android DSL blocks. Skip quoted text and comments so
   // braces in buildConfigField values or packaging globs don't change scope.
   const blocks = [];
-  const tokens =
-    /\/\/.*|\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'|^[ \t]*(android|defaultConfig|androidResources)[ \t]*\{|[{}]|^([ \t]*(?:resourceConfigurations|localeFilters|resConfigs)\b[^\r\n/]*)(?!\s*\.)(?:\r?\n|$)/gm;
+  const ignored =
+    /\/\/.*|\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'/;
+  const braces = /^[ \t]*(android|defaultConfig|androidResources)[ \t]*\{|[{}]/;
+  const filter =
+    /^([ \t]*(?:resourceConfigurations|localeFilters|resConfigs)\b[^\r\n/{}]*)(?:\r?\n|$)(?!\s*\.)/;
+  const tokens = new RegExp(
+    [ignored.source, braces.source, filter.source].join('|'),
+    'gm'
+  );
   return contents.replace(tokens, (token, block, body, offset) => {
     if (block || token === '{') blocks.push(block);
     if (token === '}') blocks.pop();
