@@ -107,9 +107,11 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0.0"
+// @generated begin expo-localization-supported-locales - expo prebuild (DO NOT MODIFY) sync-1491944aa0a1c0619f094ebbf9499d94d595d027
+        resourceConfigurations += ["b+en", "b+iw", "b+in", "b+fr"]
+// @generated end expo-localization-supported-locales
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
-        resourceConfigurations += ["en", "he", "id", "fr", "iw", "in"]
     }
     signingConfigs {
         debug {
