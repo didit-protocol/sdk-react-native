@@ -1,0 +1,19 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'host.exp.exponent'
+version = '55.0.19'
+
+android {
+  namespace "expo.modules.localization"
+  defaultConfig {
+    versionCode 22
+    versionName "55.0.19"
+  }
+}
+
+dependencies {
+  implementation "androidx.core:core-ktx:1.17.0"
+}

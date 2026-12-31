@@ -1,0 +1,94 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "host.exp.exponent",
+    "module": "expo.modules.localization",
+    "version": "55.0.19",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.0.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "expo.modules.localization-55.0.19.aar",
+          "url": "expo.modules.localization-55.0.19.aar",
+          "size": 20135,
+          "sha512": "4f2f5cc85853f410854148eb43beb7c22d7be9f155c5088faa1909c58a7a15b7b75d2938b421399851d8b0692e8f02152c0de2f5d1291f5281bbbdd11e31f750",
+          "sha256": "48c3b5120254945f7d4cc2b4b5b234889fe18998751663fe0e645c461a8052e4",
+          "sha1": "bfccf93c9647433383aa1baf8abbb7f256c500da",
+          "md5": "27ae05cf4c9a2d42d18e410c8039e1b1"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk7",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.17.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "expo.modules.localization-55.0.19.aar",
+          "url": "expo.modules.localization-55.0.19.aar",
+          "size": 20135,
+          "sha512": "4f2f5cc85853f410854148eb43beb7c22d7be9f155c5088faa1909c58a7a15b7b75d2938b421399851d8b0692e8f02152c0de2f5d1291f5281bbbdd11e31f750",
+          "sha256": "48c3b5120254945f7d4cc2b4b5b234889fe18998751663fe0e645c461a8052e4",
+          "sha1": "bfccf93c9647433383aa1baf8abbb7f256c500da",
+          "md5": "27ae05cf4c9a2d42d18e410c8039e1b1"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "expo.modules.localization-55.0.19-sources.jar",
+          "url": "expo.modules.localization-55.0.19-sources.jar",
+          "size": 4682,
+          "sha512": "e184f875b0c0e6794aaffdb8c8a9ae02175a46c5fd6c2a2f700907831e8629ac47727d41048671d404d45837116feb7407d7f64752adff5fd1db05178350cb6d",
+          "sha256": "d9509ff9c83ee9d5e246deb12dd5426f958015d740978e9b9e4d113f9aa871c1",
+          "sha1": "633e889991f7d5e0b31978cf61e964c13a96ab62",
+          "md5": "a17332058d1274174e7e48cee3a02379"
+        }
+      ]
+    }
+  ]
+}
