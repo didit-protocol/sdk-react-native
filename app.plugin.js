@@ -273,6 +273,27 @@ const DIDIT_ANDROID_BLOCK = `
         }
     }`;
 
+// Only extend complete, single-line Groovy literal lists. Expo Localization
+// also emits BCP 47 resource qualifiers (e.g. b+he).
+function preserveAndroidLocales(contents) {
+  return contents.replace(
+    /^(\s*(?:(?:resourceConfigurations|localeFilters)[ \t]*\+=[ \t]*\[|resConfigs[ \t]+))([^\]\r\n]+)(\]?)$/gm,
+    (line, prefix, list, close) => {
+      if (prefix.endsWith('[') !== Boolean(close)) return line;
+      const codes = new Set();
+      for (const item of list.split(',')) {
+        const literal = item.trim().match(/^(['"])([a-zA-Z0-9+-]+)\1$/);
+        if (!literal) return line;
+        codes.add(literal[2]);
+      }
+      const has = (code) => codes.has(code) || codes.has(`b+${code}`);
+      if (has('he') && !has('iw')) list += ', "iw"';
+      if (has('id') && !has('in')) list += ', "in"';
+      return prefix + list + close;
+    }
+  );
+}
+
 /**
  * Applies to EVERY Android variant, because every variant ships
  * `didit-sdk-core`, and `didit-sdk-core` alone already pulls Bouncy Castle
@@ -294,6 +315,9 @@ const DIDIT_ANDROID_BLOCK = `
  */
 function withDiditPackagingExclusion(config) {
   return withAppBuildGradle(config, (mod) => {
+    if (mod.modResults.language === 'groovy') {
+      mod.modResults.contents = preserveAndroidLocales(mod.modResults.contents);
+    }
     if (mod.modResults.contents.includes('bcprov-jdk15to18')) {
       return mod;
     }

@@ -112,20 +112,31 @@ describe('Bouncy Castle packaging exclusion (app/build.gradle)', () => {
 });
 
 describe('Android locale filters', () => {
-  it.each([
-    ['resourceConfigurations += ["en", "b+he", "b+id"]', 'resourceConfigurations += ["en", "b+he", "b+id", "iw", "in"]'],
-    ["resConfigs 'he', 'en'", "resConfigs 'he', 'en', \"iw\""],
-    ['localeFilters += ["id"]', 'localeFilters += ["id", "in"]'],
-    ['resourceConfigurations += ["he", "iw", "id", "b+in"]'],
-    ['resourceConfigurations += ["fr", "en", "hidpi", "he-rIL"]'],
-    ['resourceConfigurations += ["he", other]'],
-    ['// resConfigs "he"'],
-    [''],
-  ])('preserves aliases on repeated prebuilds for %s', async (line, expected) => {
-    const base = await runAppBuildGradleMod({}, MINIMAL_APP_BUILD_GRADLE);
-    const input = base.replace('defaultConfig {', 'defaultConfig {\n        ' + line);
-    const once = await runAppBuildGradleMod({}, input);
-    expect(once).toBe(expected ? input.replace(line, expected) : input);
-    expect(await runAppBuildGradleMod({}, once)).toBe(once);
-  });
+  it.each(
+    [
+      [
+        'resourceConfigurations += ["en", "b+he", "b+id"]',
+        'resourceConfigurations += ["en", "b+he", "b+id", "iw", "in"]',
+      ],
+      ["resConfigs 'he', 'en'", "resConfigs 'he', 'en', \"iw\""],
+      ['localeFilters += ["id"]', 'localeFilters += ["id", "in"]'],
+      ['resourceConfigurations += ["he", "iw", "id", "b+in"]'],
+      ['resourceConfigurations += ["fr", "en", "hidpi", "he-rIL"]'],
+      ['resourceConfigurations += ["he", other]'],
+      ['// resConfigs "he"'],
+      [''],
+    ].map(([line, expected = line]) => [line, expected])
+  )(
+    'preserves aliases on repeated prebuilds for %s',
+    async (line, expected) => {
+      const base = await runAppBuildGradleMod({}, MINIMAL_APP_BUILD_GRADLE);
+      const input = base.replace(
+        'defaultConfig {',
+        'defaultConfig {\n        ' + line
+      );
+      const once = await runAppBuildGradleMod({}, input);
+      expect(once).toBe(expected ? input.replace(line, expected) : input);
+      expect(await runAppBuildGradleMod({}, once)).toBe(once);
+    }
+  );
 });
