@@ -296,19 +296,29 @@ function extendLocaleFilter(line) {
 }
 
 function preserveAndroidLocales(contents) {
-  // Leave block comments and multiline strings intact.
-  return contents.replace(
-    /^[ \t]*\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|'''[\s\S]*?'''|^([ \t]*(?:resourceConfigurations|localeFilters|resConfigs)\b.*)(?:\r?\n|$)/gm,
-    (line, body, offset) => {
-      if (!body) return line;
-      const updated = extendLocaleFilter(body) + line.slice(body.length);
-      // Expo 55 appends the same declaration on each non-clean prebuild.
-      if (updated !== line && contents.endsWith('\n' + updated, offset)) {
-        return '';
-      }
-      return updated;
+  // Track only direct Android DSL blocks. Skip quoted text and comments so
+  // braces in buildConfigField values or packaging globs don't change scope.
+  const blocks = [];
+  const tokens =
+    /\/\/.*|\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'|^[ \t]*(android|defaultConfig|androidResources)[ \t]*\{|[{}]|^([ \t]*(?:resourceConfigurations|localeFilters|resConfigs)\b[^\r\n/]*)(?!\s*\.)(?:\r?\n|$)/gm;
+  return contents.replace(tokens, (token, block, body, offset) => {
+    if (block || token === '{') blocks.push(block);
+    if (token === '}') blocks.pop();
+    if (!body || blocks.length !== 2 || blocks[0] !== 'android') return token;
+
+    const scope = body.trimStart().startsWith('localeFilters')
+      ? 'androidResources'
+      : 'defaultConfig';
+    if (blocks[1] !== scope) return token;
+
+    const line = body.trimEnd();
+    const updated = extendLocaleFilter(line) + token.slice(line.length);
+    // Expo 55 appends the same declaration on each non-clean prebuild.
+    if (updated !== token && contents.endsWith('\n' + updated, offset)) {
+      return '';
     }
-  );
+    return updated;
+  });
 }
 
 /**

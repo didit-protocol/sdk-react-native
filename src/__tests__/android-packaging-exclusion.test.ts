@@ -119,7 +119,12 @@ describe('Android locale filters', () => {
         'resourceConfigurations += ["en", "b+he", "b+id", "iw", "in"]',
       ],
       ["resConfigs 'he', 'en'", "resConfigs 'he', 'en', \"iw\""],
-      ['localeFilters += ["id"]', 'localeFilters += ["id", "in"]'],
+      [
+        'resourceConfigurations += ["id"]  ',
+        'resourceConfigurations += ["id", "in"]  ',
+      ],
+      ['resourceConfigurations += ["he"]\n            .findAll { false }'],
+      ['minSdk 24 /* disabled\nresConfigs "he"\n*/'],
       ['resourceConfigurations += ["he", "iw", "id", "b+in"]'],
       ['resourceConfigurations += ["fr", "en", "hidpi", "he-rIL"]'],
       ['resourceConfigurations += ["he", other]'],
@@ -142,6 +147,22 @@ describe('Android locale filters', () => {
       expect(await runAppBuildGradleMod({}, once)).toBe(once);
     }
   );
+
+  it('only extends localeFilters in androidResources', async () => {
+    const custom =
+      'tasks.register("custom") {\n    def localeFilters = []\n    localeFilters += ["id"]\n}';
+    const input =
+      MINIMAL_APP_BUILD_GRADLE.replace(
+        'android {',
+        'android {\n    androidResources {\n        localeFilters += ["id"]\n    }'
+      ) +
+      '\n' +
+      custom;
+    const once = await runAppBuildGradleMod({}, input);
+    expect(once).toContain('localeFilters += ["id", "in"]');
+    expect(once).toContain(custom);
+    expect(await runAppBuildGradleMod({}, once)).toBe(once);
+  });
 
   it('handles Expo appending the same filter again', async () => {
     const filter = '        resourceConfigurations += ["b+he"]\n';
