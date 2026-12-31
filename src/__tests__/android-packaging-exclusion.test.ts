@@ -123,9 +123,12 @@ describe('Android locale filters', () => {
       ['resourceConfigurations += ["he", "iw", "id", "b+in"]'],
       ['resourceConfigurations += ["fr", "en", "hidpi", "he-rIL"]'],
       ['resourceConfigurations += ["he", other]'],
+      ['/*\nresConfigs "he"\n*/'],
       ['// resConfigs "he"'],
       [''],
-    ].map(([line, expected = line]) => [line, expected])
+    ].map(
+      ([line = '', expected = line]) => [line, expected] as [string, string]
+    )
   )(
     'preserves aliases on repeated prebuilds for %s',
     async (line, expected) => {
@@ -135,8 +138,19 @@ describe('Android locale filters', () => {
         'defaultConfig {\n        ' + line
       );
       const once = await runAppBuildGradleMod({}, input);
-      expect(once).toBe(expected ? input.replace(line, expected) : input);
+      expect(once).toBe(input.replace(line, expected));
       expect(await runAppBuildGradleMod({}, once)).toBe(once);
     }
   );
+
+  it('handles Expo appending the same filter again', async () => {
+    const filter = '        resourceConfigurations += ["b+he"]\n';
+    const input = MINIMAL_APP_BUILD_GRADLE.replace('    }', filter + '    }');
+    const once = await runAppBuildGradleMod({}, input);
+    const paired = '        resourceConfigurations += ["b+he", "iw"]\n';
+    expect(once).toContain(paired);
+    expect(
+      await runAppBuildGradleMod({}, once.replace(paired, paired + filter))
+    ).toBe(once);
+  });
 });

@@ -275,21 +275,38 @@ const DIDIT_ANDROID_BLOCK = `
 
 // Only extend complete, single-line Groovy literal lists. Expo Localization
 // also emits BCP 47 resource qualifiers (e.g. b+he).
+function extendLocaleFilter(line) {
+  const match = line.match(
+    /^([ \t]*(?:(?:resourceConfigurations|localeFilters)[ \t]*\+=[ \t]*\[|resConfigs[ \t]+))([^\]]+)(\]?)$/
+  );
+  if (!match) return line;
+  const [, prefix, list, close] = match;
+  if (prefix.endsWith('[') !== Boolean(close)) return line;
+  const codes = new Set();
+  for (const item of list.split(',')) {
+    const literal = item.trim().match(/^(['"])([a-zA-Z0-9+-]+)\1$/);
+    if (!literal) return line;
+    codes.add(literal[2]);
+  }
+  const has = (code) => codes.has(code) || codes.has(`b+${code}`);
+  let aliases = '';
+  if (has('he') && !has('iw')) aliases += ', "iw"';
+  if (has('id') && !has('in')) aliases += ', "in"';
+  return prefix + list + aliases + close;
+}
+
 function preserveAndroidLocales(contents) {
+  // Leave block comments and multiline strings intact.
   return contents.replace(
-    /^(\s*(?:(?:resourceConfigurations|localeFilters)[ \t]*\+=[ \t]*\[|resConfigs[ \t]+))([^\]\r\n]+)(\]?)$/gm,
-    (line, prefix, list, close) => {
-      if (prefix.endsWith('[') !== Boolean(close)) return line;
-      const codes = new Set();
-      for (const item of list.split(',')) {
-        const literal = item.trim().match(/^(['"])([a-zA-Z0-9+-]+)\1$/);
-        if (!literal) return line;
-        codes.add(literal[2]);
+    /^[ \t]*\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|'''[\s\S]*?'''|^([ \t]*(?:resourceConfigurations|localeFilters|resConfigs)\b.*)(?:\r?\n|$)/gm,
+    (line, body, offset) => {
+      if (!body) return line;
+      const updated = extendLocaleFilter(body) + line.slice(body.length);
+      // Expo 55 appends the same declaration on each non-clean prebuild.
+      if (updated !== line && contents.endsWith('\n' + updated, offset)) {
+        return '';
       }
-      const has = (code) => codes.has(code) || codes.has(`b+${code}`);
-      if (has('he') && !has('iw')) list += ', "iw"';
-      if (has('id') && !has('in')) list += ', "in"';
-      return prefix + list + close;
+      return updated;
     }
   );
 }

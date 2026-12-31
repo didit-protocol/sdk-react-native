@@ -110,7 +110,6 @@ android {
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
         resourceConfigurations += ["b+en", "b+he", "b+id", "iw", "in"]
-        resourceConfigurations += ["b+en", "b+he", "b+id", "iw", "in"]
     }
     signingConfigs {
         debug {
