@@ -1,8 +1,8 @@
-## 4.19.1
+## 4.19.2
 
-React Native and Expo use iOS 4.19.1 and Android 4.19.1. This update includes native camera fixes. Verification options, events and results are unchanged.
+React Native and Expo use iOS 4.19.2 and Android 4.19.2. This update includes native camera fixes. Verification options, events and results are unchanged.
 
-Upgrade `@didit-protocol/sdk-react-native` to 4.19.1.
+Upgrade `@didit-protocol/sdk-react-native` to 4.19.2.
 If you use `@didit-protocol/auth-react-native` too, upgrade it to 0.1.11 in the same build.
 Run prebuild again for Expo and rebuild your native app.
 

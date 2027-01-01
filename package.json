@@ -1,9 +1,9 @@
 {
   "name": "@didit-protocol/sdk-react-native",
-  "version": "4.19.1",
+  "version": "4.19.2",
   "diditNativeSdkVersions": {
-    "ios": "4.19.1",
-    "android": "4.19.1",
+    "ios": "4.19.2",
+    "android": "4.19.2",
     "bankLink": false
   },
   "description": "React Native wrapper for Didit Identity Verification SDK",
