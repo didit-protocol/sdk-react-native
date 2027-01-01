@@ -1,6 +1,6 @@
 PODS:
   - boost (1.84.0)
-  - DiditAuthReactNative (0.1.10):
+  - DiditAuthReactNative (0.1.11):
     - boost
     - DoubleConversion
     - fast_float
@@ -2477,7 +2477,7 @@ PODS:
     - React-perflogger (= 0.83.0)
     - React-utils (= 0.83.0)
     - SocketRocket
-  - SdkReactNative (4.19.0):
+  - SdkReactNative (4.19.2):
     - boost
     - DoubleConversion
     - fast_float

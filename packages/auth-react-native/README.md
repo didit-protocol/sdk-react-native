@@ -12,8 +12,8 @@ npm install @didit-protocol/auth-react-native
 yarn add @didit-protocol/auth-react-native
 ```
 
-Version 0.1.10 pins iOS 4.19.0 and Android 4.19.0 in
-`diditNativeSdkVersions`, matching the verification package 4.19.0.
+Version 0.1.11 pins iOS 4.19.2 and Android 4.19.2 in
+`diditNativeSdkVersions`, matching the verification package 4.19.2.
 Rebuild the native app after installing (`cd ios && pod install`, then run the app).
 
 ## Requirements
@@ -74,7 +74,7 @@ On iOS, CocoaPods is the default. DiditSDK is not on the CocoaPods trunk, so the
 Podfile names its podspec at the pinned version:
 
 ```ruby
-pod 'DiditSDK/Auth', :podspec => 'https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.0/DiditSDK.podspec'
+pod 'DiditSDK/Auth', :podspec => 'https://raw.githubusercontent.com/didit-protocol/sdk-ios/4.19.2/DiditSDK.podspec'
 ```
 
 To resolve it with Swift Package Manager instead, set `$DiditSdkIosLinkage = 'spm'`
