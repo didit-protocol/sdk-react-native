@@ -128,6 +128,27 @@ jobs:
           ./gradlew :app:assembleDebug --no-daemon --console=plain -PreactNativeArchitectures=arm64-v8a
           echo "Bare and Expo Android build checks passed at \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Check filtered Expo APK after repeated prebuilds
+        working-directory: example-expo
+        run: |
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)
+          dump_title() {
+            "$aapt2" dump resources "$apk" | awk '/^    resource / { show = $3 == "string/didit_bank_link_welcome_back_title" } show'
+          }
+          dump_title > "$RUNNER_TEMP/unfiltered.txt"
+          grep -F '(fr)' "$RUNNER_TEMP/unfiltered.txt"
+          sed -i '/^    defaultConfig {/a\        resourceConfigurations += ["en", "he", "id"]' android/app/build.gradle
+          for pass in 1 2; do
+            yarn expo prebuild --platform android --no-install
+            grep -F 'resourceConfigurations += ["en", "he", "id", "iw", "in"]' android/app/build.gradle
+          done
+          (cd android && ./gradlew :app:assembleDebug --no-daemon --console=plain -PreactNativeArchitectures=arm64-v8a)
+          dump_title > "$RUNNER_TEMP/filtered.txt"
+          grep -F '(he)' "$RUNNER_TEMP/filtered.txt"
+          grep -F '(iw)' "$RUNNER_TEMP/filtered.txt"
+          if grep -F '(fr)' "$RUNNER_TEMP/filtered.txt"; then exit 1; fi
+
   android-release-minified:
     name: Minified Android release launches
     runs-on: ubuntu-latest

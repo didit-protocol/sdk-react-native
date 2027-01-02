@@ -273,6 +273,61 @@ const DIDIT_ANDROID_BLOCK = `
         }
     }`;
 
+// Only extend complete, single-line Groovy literal lists. Expo Localization
+// also emits BCP 47 resource qualifiers (e.g. b+he).
+function extendLocaleFilter(line) {
+  const match = line.match(
+    /^([ \t]*(?:(?:resourceConfigurations|localeFilters)[ \t]*\+=[ \t]*\[|resConfigs[ \t]+))([^\]]+)(\]?)$/
+  );
+  if (!match) return line;
+  const [, prefix, list, close] = match;
+  if (prefix.endsWith('[') !== Boolean(close)) return line;
+  const codes = new Set();
+  for (const item of list.split(',')) {
+    const literal = item.trim().match(/^(['"])([a-zA-Z0-9+-]+)\1$/);
+    if (!literal) return line;
+    codes.add(literal[2]);
+  }
+  const has = (code) => codes.has(code) || codes.has(`b+${code}`);
+  let aliases = '';
+  if (has('he') && !has('iw')) aliases += ', "iw"';
+  if (has('id') && !has('in')) aliases += ', "in"';
+  return prefix + list + aliases + close;
+}
+
+function preserveAndroidLocales(contents) {
+  // Track only direct Android DSL blocks. Skip quoted text and comments so
+  // braces in buildConfigField values or packaging globs don't change scope.
+  const blocks = [];
+  const ignored =
+    /\/\/.*|\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'/;
+  const braces = /^[ \t]*(android|defaultConfig|androidResources)[ \t]*\{|[{}]/;
+  const filter =
+    /^([ \t]*(?:resourceConfigurations|localeFilters|resConfigs)\b[^\r\n/{}]*)(?:\r?\n|$)(?!\s*\.)/;
+  const tokens = new RegExp(
+    [ignored.source, braces.source, filter.source].join('|'),
+    'gm'
+  );
+  return contents.replace(tokens, (token, block, body, offset) => {
+    if (block || token === '{') blocks.push(block);
+    if (token === '}') blocks.pop();
+    if (!body || blocks.length !== 2 || blocks[0] !== 'android') return token;
+
+    const scope = body.trimStart().startsWith('localeFilters')
+      ? 'androidResources'
+      : 'defaultConfig';
+    if (blocks[1] !== scope) return token;
+
+    const line = body.trimEnd();
+    const updated = extendLocaleFilter(line) + token.slice(line.length);
+    // Expo 55 appends the same declaration on each non-clean prebuild.
+    if (updated !== token && contents.endsWith('\n' + updated, offset)) {
+      return '';
+    }
+    return updated;
+  });
+}
+
 /**
  * Applies to EVERY Android variant, because every variant ships
  * `didit-sdk-core`, and `didit-sdk-core` alone already pulls Bouncy Castle
@@ -294,6 +349,9 @@ const DIDIT_ANDROID_BLOCK = `
  */
 function withDiditPackagingExclusion(config) {
   return withAppBuildGradle(config, (mod) => {
+    if (mod.modResults.language === 'groovy') {
+      mod.modResults.contents = preserveAndroidLocales(mod.modResults.contents);
+    }
     if (mod.modResults.contents.includes('bcprov-jdk15to18')) {
       return mod;
     }
