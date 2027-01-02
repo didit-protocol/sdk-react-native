@@ -1,3 +1,11 @@
+## 4.19.3
+
+React Native and Expo use iOS 4.19.3 and Android 4.19.3. This update includes native camera fixes: on iPhone, "Try again" after a photo that could not be sent opens the camera without a delay, and on Android the camera is released at once when the app pauses or the step is left. Verification options, events and results are unchanged.
+
+Upgrade `@didit-protocol/sdk-react-native` to 4.19.3.
+If you use `@didit-protocol/auth-react-native` too, upgrade it to 0.1.12 in the same build.
+Run prebuild again for Expo and rebuild your native app.
+
 ## 4.19.2
 
 React Native and Expo use iOS 4.19.2 and Android 4.19.2. This update includes native camera fixes. Verification options, events and results are unchanged.

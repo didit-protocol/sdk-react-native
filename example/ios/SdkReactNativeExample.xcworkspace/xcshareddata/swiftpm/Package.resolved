@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/didit-protocol/sdk-ios.git",
       "state" : {
-        "revision" : "28e12cb4a3d581780ffb6fa796c13b298f081784",
-        "version" : "4.19.2"
+        "revision" : "b034fc0467123a9ada2e9330433bfa0523f6b889",
+        "version" : "4.19.3"
       }
     }
   ],
